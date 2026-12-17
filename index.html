@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeBuild Trading Co. | Building & Mivan Formwork Materials</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#132347',
+                            900: '#0B162C',
+                            950: '#070E1D',
+                        },
+                        silverbrand: {
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-navy-900 selection:text-white">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-navy-950 text-silverbrand-300 text-xs border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-4 truncate">
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-silverbrand-300">
+                    <i class="fa-solid fa-location-dot text-silverbrand-400"></i> Ahmedabad, Gujarat, India
+                </span>
+                <a href="tel:+919023760644" class="inline-flex items-center gap-1.5 hover:text-white transition">
+                    <i class="fa-solid fa-phone text-silverbrand-400"></i> +91 90237 60644
+                </a>
+            </div>
+            <!-- Live Firebase Status Pill -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span id="sync-status-badge" class="inline-flex items-center gap-1.5 bg-navy-900 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-slate-700 text-silverbrand-200">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="sync-text">Firebase: primebuild-trading</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 shadow-sm border-b border-silverbrand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-4">
+
+                <!-- Brand Logo: Crisp Inline SVG PB Monogram with Upward Architectural Arrow -->
+                <div class="flex items-center gap-3 cursor-pointer flex-shrink-0" onclick="navigateTo('#/user')">
+                    <svg class="w-11 h-11 flex-shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PrimeBuild Trading Co. Logo">
+                        <!-- Upward Architectural Arrow -->
+                        <path d="M50 8L68 26H56L50 20L44 26H32L50 8Z" fill="#94A3B8"/>
+                        <!-- Deep Navy Left Monogram Structure (P) -->
+                        <path d="M22 30H46V74H35V41H22V30Z" fill="#0B162C"/>
+                        <path d="M22 30H33V88H22V30Z" fill="#0B162C"/>
+                        <!-- Brushed Silver Interlocking Diagonal Pillar -->
+                        <path d="M46 30L56 30V54L74 36V51L46 79V30Z" fill="#CBD5E1"/>
+                        <!-- Deep Navy Right Monogram Structure (B) -->
+                        <path d="M58 30H78L78 46L66 58L78 70V88H58L48 78L60 66L48 54L58 44V30ZM66 39V47L70 43L66 39ZM66 71V79L70 75L66 71Z" fill="#0F172A"/>
+                        <!-- Silver Accent Arrowhead Base -->
+                        <path d="M35 88L46 77V88H35Z" fill="#94A3B8"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-lg sm:text-xl font-black tracking-[0.18em] text-navy-900">PRIMEBUILD</span>
+                        <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] text-silverbrand-500 mt-1 flex items-center gap-1.5">
+                            <span class="h-[1px] w-3 bg-silverbrand-400"></span>
+                            TRADING CO.
+                            <span class="h-[1px] w-3 bg-silverbrand-400"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Desktop Search Bar (User Portal Only) -->
+                <div id="desktop-search-wrapper" class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-silverbrand-400 text-sm"></i>
+                        <input type="text" id="desktop-search" oninput="handleSearch(this.value)" placeholder="Search products, SKU, Mivan, mesh, tape..."
+                               class="w-full pl-10 pr-4 py-2.5 bg-silverbrand-100 border border-silverbrand-200 rounded-xl text-sm text-navy-900 placeholder:text-silverbrand-400 focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- User Portal Quick WhatsApp CTA (Hidden in Admin) -->
+                <div id="user-header-cta" class="flex items-center gap-2">
+                    <a href="https://wa.me/919023760644?text=Hello%20PrimeBuild%20Trading%20Co.%2C%20I%20would%20like%20a%20bulk%20quotation." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm whitespace-nowrap">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span class="hidden sm:inline">Enquire Now</span>
+                    </a>
+                </div>
+
+                <!-- Admin Portal Desktop Navigation (Hidden in User Portal) -->
+                <nav id="admin-desktop-nav" class="hidden items-center gap-1.5">
+                    <button onclick="switchAdminSubTab('inventory')" data-admintab="inventory" class="admin-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-navy-900 text-white shadow-sm">
+                        <i class="fa-solid fa-boxes-stacked"></i> Inventory
+                    </button>
+                    <button onclick="switchAdminSubTab('backup')" data-admintab="backup" class="admin-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 hover:bg-silverbrand-100">
+                        <i class="fa-solid fa-database"></i> Backup & Restore
+                    </button>
+                    <button onclick="switchAdminSubTab('links')" data-admintab="links" class="admin-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 hover:bg-silverbrand-100">
+                        <i class="fa-brands fa-github"></i> Links & Deploy
+                    </button>
+                    <button onclick="navigateTo('#/user')" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 ml-1">
+                        <i class="fa-solid fa-store"></i> User Portal
+                    </button>
+                    <button onclick="adminLogout()" class="px-3 py-2 rounded-xl text-sm font-semibold transition text-red-600 hover:bg-red-50" title="Lock Admin Portal">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </nav>
+
+                <!-- Admin Mobile Menu Button (Hidden in User Portal) -->
+                <button id="admin-mobile-menu-btn" onclick="toggleMobileMenu()" class="hidden p-2.5 rounded-xl bg-silverbrand-100 text-navy-900 hover:bg-silverbrand-200 transition">
+                    <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Search Bar (User Portal Only) -->
+            <div id="mobile-search-wrapper" class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-silverbrand-400 text-sm"></i>
+                    <input type="text" id="mobile-search" oninput="handleSearch(this.value)" placeholder="Search products, SKU, Mivan..."
+                           class="w-full pl-10 pr-4 py-2.5 bg-silverbrand-100 border border-silverbrand-200 rounded-xl text-sm text-navy-900 placeholder:text-silverbrand-400 focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation (Admin Portal Only) -->
+        <div id="mobile-nav" class="hidden lg:hidden border-t border-silverbrand-200 bg-white px-4 py-3 space-y-1.5 shadow-lg">
+            <button onclick="switchAdminSubTab('inventory'); toggleMobileMenu()" data-admintab="inventory" class="mobile-admin-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 bg-navy-900 text-white">
+                <i class="fa-solid fa-boxes-stacked w-5"></i> Inventory (CRUD)
+            </button>
+            <button onclick="switchAdminSubTab('backup'); toggleMobileMenu()" data-admintab="backup" class="mobile-admin-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-silverbrand-100">
+                <i class="fa-solid fa-database w-5"></i> Backup & Restore Data
+            </button>
+            <button onclick="switchAdminSubTab('links'); toggleMobileMenu()" data-admintab="links" class="mobile-admin-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-silverbrand-100">
+                <i class="fa-brands fa-github w-5"></i> Links & Deployment
+            </button>
+            <button onclick="navigateTo('#/user'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-emerald-700 bg-emerald-50">
+                <i class="fa-solid fa-store w-5"></i> View User Portal
+            </button>
+            <button onclick="adminLogout(); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-red-600 hover:bg-red-50">
+                <i class="fa-solid fa-right-from-bracket w-5"></i> Lock Admin Portal
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- =================================================================== -->
+        <!-- PORTAL 1: CUSTOMER-FACING USER PORTAL (#/user)                      -->
+        <!-- =================================================================== -->
+        <section id="portal-user" class="portal-view space-y-6">
+
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 text-white shadow-xl border border-slate-800">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 24px 24px;"></div>
+                <div class="relative px-6 py-10 sm:px-10 sm:py-14 lg:flex lg:items-center lg:justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm text-silverbrand-200 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-shield-halved text-silverbrand-300"></i> Trusted Building Material Supplier
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                            Mivan Formwork &amp; Construction Supplies
+                        </h1>
+                        <p class="mt-3 text-silverbrand-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Premium quality concrete cover blocks, fiberglass mesh, Mivan accessories, shuttering tapes, and surface protection sheets—ready for bulk dispatch across Gujarat and India.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <a href="https://wa.me/919023760644?text=Hello%20PrimeBuild%20Trading%20Co.%2C%20I%20would%20like%20to%20request%20a%20bulk%20quotation." target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-xl text-sm transition shadow-md">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Bulk Order Enquiry
+                            </a>
+                            <a href="tel:+919023760644"
+                               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-5 py-3 rounded-xl text-sm transition">
+                                <i class="fa-solid fa-phone"></i> Call +91 90237 60644
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Stats Summary Cards -->
+                    <div class="hidden lg:grid grid-cols-2 gap-3.5 flex-shrink-0 w-72">
+                        <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-4">
+                            <p class="text-2xl font-extrabold text-white" id="hero-total-products">11</p>
+                            <p class="text-xs text-silverbrand-300 mt-1">Catalogue Products</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-4">
+                            <p class="text-2xl font-extrabold text-emerald-400">24h</p>
+                            <p class="text-xs text-silverbrand-300 mt-1">Fast Dispatch</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-4 col-span-2">
+                            <p class="text-sm font-bold text-silverbrand-200 flex items-center gap-2">
+                                <i class="fa-solid fa-truck-fast text-silverbrand-300"></i> Pan-India Bulk Logistics
+                            </p>
+                            <p class="text-[11px] text-silverbrand-400 mt-1">Direct factory-rate supply from Ahmedabad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills & Result Count -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+                <p id="catalogue-count" class="text-xs font-semibold text-silverbrand-500 whitespace-nowrap flex-shrink-0">
+                    Showing 11 products
+                </p>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-catalogue-state" class="hidden text-center py-16 bg-white rounded-2xl border border-silverbrand-200 border-dashed">
+                <div class="w-14 h-14 bg-silverbrand-100 text-silverbrand-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-box-open text-2xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-navy-900">No products found</h3>
+                <p class="text-sm text-silverbrand-500 mt-1">Try adjusting your search query or selecting a different category.</p>
+                <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold rounded-xl transition">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PORTAL 2: ADMIN LOGIN GATE (#/admin when locked)                    -->
+        <!-- =================================================================== -->
+        <section id="portal-admin-login" class="portal-view hidden flex items-center justify-center py-10 sm:py-16">
+            <div class="bg-white rounded-3xl border border-silverbrand-200 shadow-xl w-full max-w-md p-6 sm:p-8 space-y-6">
+                <div class="text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-silverbrand-200 flex items-center justify-center mx-auto mb-4 shadow-md">
+                        <i class="fa-solid fa-user-shield text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-navy-900">Admin Portal Login</h2>
+                    <p class="text-sm text-silverbrand-500 mt-1">Enter your administrator PIN to manage inventory, backups, and deployment.</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label for="admin-pin-input" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1.5">Admin PIN</label>
+                        <input type="password" id="admin-pin-input" maxlength="8" required placeholder="••••"
+                               class="w-full px-4 py-3 border border-silverbrand-300 rounded-xl text-center text-lg font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-navy-900">
+                        <p id="admin-pin-error" class="hidden text-xs text-red-600 font-semibold mt-1.5 text-center">Incorrect PIN. Default PIN is 1234.</p>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock-open"></i> Unlock Admin Portal
+                    </button>
+                </form>
+                <div class="bg-silverbrand-100 border border-silverbrand-200 rounded-xl p-3 text-[11px] text-slate-600 leading-relaxed">
+                    <i class="fa-solid fa-circle-info text-navy-900 mr-1"></i>
+                    Default PIN is <code class="bg-white px-1.5 py-0.5 rounded border border-silverbrand-200 font-mono font-bold">1234</code>. For production security, enable Firebase Email/Password Auth in your console.
+                </div>
+                <div class="text-center">
+                    <button onclick="navigateTo('#/user')" class="text-xs font-semibold text-silverbrand-500 hover:text-navy-900 transition">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to User Portal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PORTAL 2: ADMIN DASHBOARD (#/admin when unlocked)                   -->
+        <!-- =================================================================== -->
+        <section id="portal-admin" class="portal-view hidden space-y-6">
+
+            <!-- SUB-TAB 1: INVENTORY CRUD -->
+            <div id="admin-sub-inventory" class="admin-sub-section space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-navy-900 flex items-center gap-2.5">
+                            <i class="fa-solid fa-boxes-stacked text-silverbrand-500"></i> Inventory Management
+                        </h2>
+                        <p class="text-sm text-silverbrand-500 mt-1">Add, edit, or delete products. Changes sync live with Firestore (with automatic localStorage fallback).</p>
+                    </div>
+                    <button onclick="openProductModal()" class="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition shadow-sm whitespace-nowrap">
+                        <i class="fa-solid fa-plus"></i> Add New Product
+                    </button>
+                </div>
+
+                <!-- Admin Table Container -->
+                <div class="bg-white rounded-2xl border border-silverbrand-200 shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-silverbrand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-silverbrand-100/50">
+                        <div class="relative w-full sm:w-72">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-silverbrand-400 text-xs"></i>
+                            <input type="text" id="admin-search" oninput="handleAdminSearch(this.value)" placeholder="Filter inventory..."
+                                   class="w-full pl-9 pr-3 py-2 bg-white border border-silverbrand-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-navy-900">
+                        </div>
+                        <span id="admin-inventory-count" class="text-xs font-semibold text-silverbrand-500">11 total products</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-silverbrand-100 border-b border-silverbrand-200 text-[11px] uppercase tracking-wider text-slate-600 font-bold">
+                                    <th class="px-5 py-3.5">Product</th>
+                                    <th class="px-5 py-3.5">Category</th>
+                                    <th class="px-5 py-3.5">SKU / Spec</th>
+                                    <th class="px-5 py-3.5">Price (₹)</th>
+                                    <th class="px-5 py-3.5">Status</th>
+                                    <th class="px-5 py-3.5 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body" class="divide-y divide-silverbrand-100 text-sm">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 2: BACKUP & RESTORE -->
+            <div id="admin-sub-backup" class="admin-sub-section hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm">
+                    <h2 class="text-2xl font-extrabold text-navy-900 flex items-center gap-2.5">
+                        <i class="fa-solid fa-database text-silverbrand-500"></i> Backup &amp; Restore Data
+                    </h2>
+                    <p class="text-sm text-silverbrand-500 mt-1">Export your entire product catalogue as a date-stamped JSON backup, restore from a previous file, or reset to defaults.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Export Card -->
+                    <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-silverbrand-200 flex items-center justify-center">
+                                <i class="fa-solid fa-file-arrow-down text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-900">Export JSON Backup</h3>
+                            <p class="text-sm text-silverbrand-500 leading-relaxed">
+                                Downloads a complete snapshot of all <strong id="backup-export-count" class="text-navy-900">11</strong> products including SKUs, pricing, specs, and stock statuses.
+                            </p>
+                        </div>
+                        <button onclick="exportBackupJSON()" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-download"></i> Download Date-Stamped Backup
+                        </button>
+                    </div>
+
+                    <!-- Import Card -->
+                    <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm space-y-4">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-silverbrand-100 text-navy-900 border border-silverbrand-200 flex items-center justify-center">
+                                <i class="fa-solid fa-file-arrow-up text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-900">Restore from JSON Backup</h3>
+                            <p class="text-sm text-silverbrand-500 leading-relaxed">
+                                Select a previously exported <code class="bg-silverbrand-100 px-1.5 py-0.5 rounded font-mono text-xs">.json</code> file to preview and import.
+                            </p>
+                        </div>
+                        <input type="file" id="restore-file-input" accept=".json" onchange="handleRestoreFileSelect(event)"
+                               class="block w-full text-xs text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-silverbrand-100 file:text-navy-900 hover:file:bg-silverbrand-200 cursor-pointer">
+
+                        <!-- Preview Area (Hidden until file selected) -->
+                        <div id="restore-preview-box" class="hidden bg-silverbrand-100 border border-silverbrand-200 rounded-xl p-4 space-y-3">
+                            <p id="restore-preview-text" class="text-xs font-bold text-navy-900"></p>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <button onclick="executeRestore('merge')" class="flex-1 py-2.5 bg-navy-900 hover:bg-navy-800 text-white rounded-xl text-xs font-bold transition">
+                                    Merge (Keep Existing)
+                                </button>
+                                <button onclick="executeRestore('replace')" class="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold transition">
+                                    Replace All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Defaults Card -->
+                <div class="bg-white p-6 rounded-2xl border border-red-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-base font-bold text-red-700 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Reset to Default Catalogue
+                        </h3>
+                        <p class="text-xs text-silverbrand-500 mt-1">Restores the original 11 PrimeBuild Trading Co. products. Recommended to export a backup first.</p>
+                    </div>
+                    <button onclick="openResetConfirmModal()" class="px-5 py-2.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold rounded-xl text-sm transition whitespace-nowrap">
+                        Reset Defaults
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 3: LINKS & DEPLOY -->
+            <div id="admin-sub-links" class="admin-sub-section hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm">
+                    <h2 class="text-2xl font-extrabold text-navy-900 flex items-center gap-2.5">
+                        <i class="fa-brands fa-github text-silverbrand-500"></i> Portal Links &amp; Deployment
+                    </h2>
+                    <p class="text-sm text-silverbrand-500 mt-1">Copy your official portal links and GitHub + Firebase deployment configs for <strong class="text-navy-900">primebuild-trading</strong>.</p>
+                </div>
+
+                <!-- Portal URL Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-emerald-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-store"></i> Customer Facing
+                            </span>
+                            <span class="text-xs font-mono text-silverbrand-400">#/user</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-navy-900">User Portal Link</h3>
+                            <p class="text-xs text-silverbrand-500 mt-1">Share this clean storefront link with customers on WhatsApp.</p>
+                        </div>
+                        <div id="generated-user-link" class="bg-silverbrand-100 border border-silverbrand-200 rounded-xl px-3.5 py-2.5 font-mono text-xs text-navy-900 break-all">
+                            https://primebuild-trading.web.app/#/user
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copySnippet('generated-user-link', 'User Portal link copied!')" class="flex-1 py-2.5 bg-navy-900 hover:bg-navy-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-regular fa-copy"></i> Copy Link
+                            </button>
+                            <button onclick="navigateTo('#/user')" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Portal
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-silverbrand-300 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 bg-navy-900 text-silverbrand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-user-shield"></i> Protected (PIN)
+                            </span>
+                            <span class="text-xs font-mono text-silverbrand-400">#/admin</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-navy-900">Admin Portal Link</h3>
+                            <p class="text-xs text-silverbrand-500 mt-1">Bookmark for your team. Protected by PIN (default: <strong>1234</strong>).</p>
+                        </div>
+                        <div id="generated-admin-link" class="bg-silverbrand-100 border border-silverbrand-200 rounded-xl px-3.5 py-2.5 font-mono text-xs text-navy-900 break-all">
+                            https://primebuild-trading.web.app/#/admin
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="copySnippet('generated-admin-link', 'Admin Portal link copied!')" class="flex-1 py-2.5 bg-navy-900 hover:bg-navy-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-regular fa-copy"></i> Copy Link
+                            </button>
+                            <button onclick="window.open('https://primebuild-trading.web.app/#/admin', '_blank')" class="flex-1 py-2.5 bg-silverbrand-200 hover:bg-silverbrand-300 text-navy-900 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Portal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Config Snippets -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- firebase.json -->
+                    <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">1</span>
+                                firebase.json
+                            </h3>
+                            <button onclick="copySnippet('firebase-json', 'firebase.json copied!')" class="text-xs font-bold text-navy-900 hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="bg-navy-900 text-amber-300 p-4 rounded-xl font-mono text-xs leading-relaxed overflow-x-auto">
+<pre id="firebase-json">{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  }
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- GitHub Actions Workflow -->
+                    <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">2</span>
+                                .github/workflows/firebase-hosting-merge.yml
+                            </h3>
+                            <button onclick="copySnippet('gh-action-yml', 'Workflow YAML copied!')" class="text-xs font-bold text-navy-900 hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="bg-navy-900 text-sky-300 p-4 rounded-xl font-mono text-[11px] leading-relaxed overflow-x-auto">
+<pre id="gh-action-yml">name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PRIMEBUILD }}
+          channelId: live
+          projectId: primebuild-trading</pre>
+                        </div>
+                    </div>
+
+                    <!-- Firebase CLI Commands -->
+                    <div class="bg-white p-6 rounded-2xl border border-silverbrand-200 shadow-sm space-y-3 lg:col-span-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">3</span>
+                                Firebase CLI Commands
+                            </h3>
+                            <button onclick="copySnippet('firebase-cli', 'CLI commands copied!')" class="text-xs font-bold text-navy-900 hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="bg-navy-900 text-emerald-400 p-4 rounded-xl font-mono text-xs leading-relaxed overflow-x-auto">
+<pre id="firebase-cli">npm install -g firebase-tools
+firebase login
+firebase init hosting:github
+firebase deploy --only hosting</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-silverbrand-400 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div class="text-center sm:text-left">
+                <p class="font-extrabold text-white text-base tracking-[0.18em]">PRIMEBUILD</p>
+                <p class="text-[10px] font-semibold text-silverbrand-300 tracking-[0.22em] mt-0.5">— TRADING CO. —</p>
+                <p class="text-xs mt-1.5 text-silverbrand-400">Ahmedabad, Gujarat, India &bull; Building Materials &amp; Mivan Formwork</p>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://wa.me/919023760644" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp"></i> +91 90237 60644
+                </a>
+                <span class="text-slate-700">|</span>
+                <button onclick="navigateTo('#/admin')" class="text-xs text-silverbrand-400 hover:text-white transition font-medium">
+                    <i class="fa-solid fa-lock mr-1"></i>Admin
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: ADD / EDIT PRODUCT                                           -->
+    <!-- =================================================================== -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-silverbrand-200">
+            <div class="flex items-center justify-between p-5 border-b border-silverbrand-200 sticky top-0 bg-white z-10">
+                <h3 id="modal-title" class="text-lg font-extrabold text-navy-900">Add New Product</h3>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-silverbrand-100 hover:bg-silverbrand-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="product-form" onsubmit="handleProductFormSubmit(event)" class="p-5 space-y-4">
+                <input type="hidden" id="prod-id">
+                <div>
+                    <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Product Name *</label>
+                    <input type="text" id="prod-name" required placeholder="e.g., Mivan MS Wedge-PINs"
+                           class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-900">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Category *</label>
+                        <select id="prod-category" required class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
+                            <option value="Mivan Formwork">Mivan Formwork</option>
+                            <option value="Concrete & Curing">Concrete & Curing</option>
+                            <option value="Reinforcement & Mesh">Reinforcement & Mesh</option>
+                            <option value="Tapes & Packaging">Tapes & Packaging</option>
+                            <option value="Sheets & Protection">Sheets & Protection</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">SKU *</label>
+                        <input type="text" id="prod-sku" required placeholder="PB-MIV-001"
+                               class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-navy-900">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Price (₹) *</label>
+                        <input type="number" id="prod-price" required min="0" step="0.01" placeholder="120"
+                               class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Unit *</label>
+                        <input type="text" id="prod-unit" required placeholder="Per Piece / Roll / Bag"
+                               class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-900">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Specifications</label>
+                    <textarea id="prod-specs" rows="2" placeholder="Sizes, GSM, material grade, packing details..."
+                              class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-900"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Stock Status</label>
+                    <select id="prod-status" class="w-full px-3.5 py-2.5 border border-silverbrand-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
+                        <option value="In Stock">In Stock</option>
+                        <option value="Low Stock">Low Stock</option>
+                        <option value="Made to Order">Made to Order</option>
+                    </select>
+                </div>
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeProductModal()" class="flex-1 py-2.5 bg-silverbrand-100 hover:bg-silverbrand-200 text-navy-900 font-bold rounded-xl text-sm transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm transition shadow-sm">
+                        Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: RESET CONFIRMATION (No alert/confirm used)                   -->
+    <!-- =================================================================== -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 text-center space-y-4 border border-silverbrand-200">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">Reset to Default Catalogue?</h3>
+            <p class="text-xs text-silverbrand-500 leading-relaxed">
+                This will replace your current inventory with the original 11 PrimeBuild Trading Co. products.
+            </p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeResetConfirmModal()" class="flex-1 py-2.5 bg-silverbrand-100 hover:bg-silverbrand-200 text-navy-900 font-bold rounded-xl text-sm transition">
+                    Cancel
+                </button>
+                <button onclick="confirmResetDefaults()" class="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-sm transition">
+                    Yes, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs font-semibold flex items-center gap-2.5 transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION LOGIC (Firebase v10 Modular CDN + Fallback)             -->
+    <!-- =================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // 1. Firebase Configuration (primebuild-trading)
+        const firebaseConfig = {
+            apiKey: "AIzaSyBstcPDIPRp4VQNNL5ErUnWaYAY9JcThi0",
+            authDomain: "primebuild-trading.firebaseapp.com",
+            projectId: "primebuild-trading",
+            storageBucket: "primebuild-trading.firebasestorage.app",
+            messagingSenderId: "230288583710",
+            appId: "1:230288583710:web:a2a8cedd0e7cb4f6b7d20f",
+            measurementId: "G-JQGYVJEFVB"
+        };
+
+        const ADMIN_PIN = "1234";
+        const LOCAL_STORAGE_KEY = "primebuild_products_v2";
+        const CATEGORIES = [
+            "All",
+            "Mivan Formwork",
+            "Concrete & Curing",
+            "Reinforcement & Mesh",
+            "Tapes & Packaging",
+            "Sheets & Protection"
+        ];
+
+        // 2. Pre-loaded Catalogue (11 Core Products)
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "pb-001",
+                name: "Concrete Cover Blocks with wire",
+                category: "Concrete & Curing",
+                sku: "PB-CC-001",
+                price: 180,
+                unit: "Per Bag (100 Pcs)",
+                specs: "Sizes: 20mm, 25mm, 40mm, 50mm | High-strength M40 grade with binding wire",
+                status: "In Stock"
+            },
+            {
+                id: "pb-002",
+                name: "Fiber Glass Mesh 80 GSM",
+                category: "Reinforcement & Mesh",
+                sku: "PB-FM-080",
+                price: 1650,
+                unit: "Per Roll (50m)",
+                specs: "Alkali-resistant 80 GSM | 4x4mm grid | Crack prevention for plaster & joints",
+                status: "In Stock"
+            },
+            {
+                id: "pb-003",
+                name: "Fiber Glass Mesh 145 GSM",
+                category: "Reinforcement & Mesh",
+                sku: "PB-FM-145",
+                price: 2850,
+                unit: "Per Roll (50m)",
+                specs: "Heavy-duty 145 GSM alkali-resistant | Exterior EIFS, facade & waterproofing",
+                status: "In Stock"
+            },
+            {
+                id: "pb-004",
+                name: "Polythene Tube Rolls",
+                category: "Tapes & Packaging",
+                sku: "PB-PT-004",
+                price: 165,
+                unit: "Per Kg",
+                specs: "LDPE / HDPE virgin & recycled options | Custom widths for curing & packing",
+                status: "In Stock"
+            },
+            {
+                id: "pb-005",
+                name: "PVC Corrugated Sheets",
+                category: "Sheets & Protection",
+                sku: "PB-PC-005",
+                price: 920,
+                unit: "Per Sheet",
+                specs: "Weatherproof & impact resistant | Temporary roofing, cladding & site barricading",
+                status: "In Stock"
+            },
+            {
+                id: "pb-006",
+                name: "Floor Guard Sheets",
+                category: "Sheets & Protection",
+                sku: "PB-FG-006",
+                price: 340,
+                unit: "Per Sheet (4x6 ft)",
+                specs: "2mm–4mm PP corrugated honeycomb | Protects tiles, marble & granite during work",
+                status: "In Stock"
+            },
+            {
+                id: "pb-007",
+                name: "Brown BOPP Shuttering Tape",
+                category: "Tapes & Packaging",
+                sku: "PB-BT-007",
+                price: 68,
+                unit: "Per Roll",
+                specs: "48mm / 72mm x 65m | High-tack acrylic adhesive for plywood & shuttering joints",
+                status: "In Stock"
+            },
+            {
+                id: "pb-008",
+                name: "Double Side Foam Tape",
+                category: "Tapes & Packaging",
+                sku: "PB-DF-008",
+                price: 95,
+                unit: "Per Roll",
+                specs: "High-density PE foam | Strong bonding for glass, ACP panels & trim mounting",
+                status: "In Stock"
+            },
+            {
+                id: "pb-009",
+                name: "Mivan MS Wedge-PINs",
+                category: "Mivan Formwork",
+                sku: "PB-MV-009",
+                price: 24,
+                unit: "Per Set",
+                specs: "Hardened mild steel zinc-plated | Precision fit for aluminium Mivan formwork",
+                status: "In Stock"
+            },
+            {
+                id: "pb-010",
+                name: "Mivan Wall Ties",
+                category: "Mivan Formwork",
+                sku: "PB-MV-010",
+                price: 42,
+                unit: "Per Piece",
+                specs: "High-tensile flat bar wall ties | Sizes: 100mm to 300mm wall thickness",
+                status: "Low Stock"
+            },
+            {
+                id: "pb-011",
+                name: "Curing Pipes",
+                category: "Concrete & Curing",
+                sku: "PB-CP-011",
+                price: 1150,
+                unit: "Per Roll (50m)",
+                specs: "Perforated flexible LDPE drip hose | Uniform curing for columns & slabs",
+                status: "In Stock"
+            }
+        ];
+
+        // App State
+        let db = null;
+        let usingFirestore = false;
+        let isAdminUnlocked = false;
+        let products = loadLocalFallback();
+        let activeCategory = "All";
+        let searchQuery = "";
+        let adminFilterQuery = "";
+        let pendingRestoreData = null;
+
+        // Category SVG Icons
+        function getCategorySVG(category) {
+            switch (category) {
+                case "Mivan Formwork":
+                    return `<svg class="w-8 h-8 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M4 10l8-6 8 6v10H4V10z"/><path d="M9 20v-6h6v6"/></svg>`;
+                case "Concrete & Curing":
+                    return `<svg class="w-8 h-8 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5"/></svg>`;
+                case "Reinforcement & Mesh":
+                    return `<svg class="w-8 h-8 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18M7 3v18M12 3v18M17 3v18"/></svg>`;
+                case "Tapes & Packaging":
+                    return `<svg class="w-8 h-8 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 20h8"/></svg>`;
+                case "Sheets & Protection":
+                default:
+                    return `<svg class="w-8 h-8 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`;
+            }
+        }
+
+        // LocalStorage Helpers
+        function loadLocalFallback() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.warn("localStorage read skipped:", e);
+            }
+            return [...DEFAULT_PRODUCTS];
+        }
+
+        function saveLocalFallback(items) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                console.warn("localStorage write skipped:", e);
+            }
+        }
+
+        function updateSyncBadge(connected, label) {
+            const dot = document.getElementById("sync-dot");
+            const text = document.getElementById("sync-text");
+            if (!dot || !text) return;
+            dot.className = connected
+                ? "w-2 h-2 rounded-full bg-emerald-400"
+                : "w-2 h-2 rounded-full bg-amber-400";
+            text.textContent = label;
+        }
+
+        // 3. Firebase Initialization with Graceful Fallback
+        function initFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                const productsRef = collection(db, "products");
+
+                onSnapshot(productsRef, async (snapshot) => {
+                    usingFirestore = true;
+                    if (snapshot.empty) {
+                        products = [...DEFAULT_PRODUCTS];
+                        saveLocalFallback(products);
+                        try {
+                            for (const item of DEFAULT_PRODUCTS) {
+                                await setDoc(doc(db, "products", item.id), item);
+                            }
+                        } catch (seedErr) {
+                            console.warn("Firestore seed skipped (rules):", seedErr.message);
+                            usingFirestore = false;
+                        }
+                    } else {
+                        products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        saveLocalFallback(products);
+                    }
+                    updateSyncBadge(usingFirestore, "Firebase: primebuild-trading");
+                    renderAll();
+                }, (err) => {
+                    console.warn("Firestore listener fallback:", err.message);
+                    usingFirestore = false;
+                    products = loadLocalFallback();
+                    updateSyncBadge(false, "Firebase: primebuild-trading (Local)");
+                    renderAll();
+                });
+            } catch (err) {
+                console.warn("Firebase init fallback:", err.message);
+                usingFirestore = false;
+                products = loadLocalFallback();
+                updateSyncBadge(false, "Firebase: primebuild-trading (Local)");
+                renderAll();
+            }
+        }
+
+        async function persistProduct(product) {
+            saveLocalFallback(products);
+            if (usingFirestore && db) {
+                try {
+                    await setDoc(doc(db, "products", product.id), product);
+                } catch (err) {
+                    console.warn("Firestore write fallback:", err.message);
+                    usingFirestore = false;
+                    updateSyncBadge(false, "Firebase: primebuild-trading (Local)");
+                }
+            }
+        }
+
+        async function removeProductFromStore(id) {
+            saveLocalFallback(products);
+            if (usingFirestore && db) {
+                try {
+                    await deleteDoc(doc(db, "products", id));
+                } catch (err) {
+                    console.warn("Firestore delete fallback:", err.message);
+                    usingFirestore = false;
+                    updateSyncBadge(false, "Firebase: primebuild-trading (Local)");
+                }
+            }
+        }
+
+        // 4. Rendering Functions
+        function renderAll() {
+            renderCategoryPills();
+            renderProductGrid();
+            renderAdminTable();
+            const heroCount = document.getElementById("hero-total-products");
+            const backupCount = document.getElementById("backup-export-count");
+            if (heroCount) heroCount.textContent = products.length;
+            if (backupCount) backupCount.textContent = products.length;
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById("category-pills");
+            if (!container) return;
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition border ${
+                    isActive
+                        ? "bg-navy-900 text-white border-navy-900 shadow-sm"
+                        : "bg-white text-slate-600 border-silverbrand-200 hover:border-navy-900 hover:text-navy-900"
+                }">${cat}</button>`;
+            }).join("");
+        }
+
+        function getStatusBadgeClass(status) {
+            if (status === "In Stock") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+            if (status === "Low Stock") return "bg-amber-50 text-amber-700 border-amber-200";
+            return "bg-silverbrand-100 text-slate-700 border-silverbrand-200";
+        }
+
+        function renderProductGrid() {
+            const grid = document.getElementById("product-grid");
+            const emptyState = document.getElementById("empty-catalogue-state");
+            const countEl = document.getElementById("catalogue-count");
+            if (!grid || !emptyState || !countEl) return;
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === "All" || p.category === activeCategory;
+                const matchesSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.sku.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q) ||
+                    (p.specs && p.specs.toLowerCase().includes(q));
+                return matchesCat && matchesSearch;
+            });
+
+            countEl.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(p => {
+                const waText = encodeURIComponent(`Hello PrimeBuild Trading Co., I am interested in:\n• Product: ${p.name}\n• SKU: ${p.sku}\nPlease share your best quotation.`);
+                return `
+                    <article class="bg-white rounded-2xl border border-silverbrand-200 hover:border-navy-900/40 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col overflow-hidden group">
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-silverbrand-100 border border-silverbrand-200 flex items-center justify-center group-hover:bg-silverbrand-200/70 transition">
+                                    ${getCategorySVG(p.category)}
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${getStatusBadgeClass(p.status)}">
+                                    ${p.status}
+                                </span>
+                            </div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-silverbrand-500 mb-1">${p.category}</p>
+                            <h3 class="text-base font-extrabold text-navy-900 leading-snug">${p.name}</h3>
+                            <p class="text-[11px] font-mono text-silverbrand-500 mt-1">SKU: ${p.sku}</p>
+                            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed line-clamp-2 flex-1">${p.specs || "Industrial-grade quality material."}</p>
+                        </div>
+                        <div class="px-5 py-4 bg-silverbrand-100/60 border-t border-silverbrand-200 space-y-3">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <div>
+                                    <span class="text-xl font-black text-navy-900">₹${Number(p.price).toLocaleString("en-IN")}</span>
+                                    <span class="text-[11px] font-medium text-silverbrand-500 ml-1">${p.unit}</span>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/919023760644?text=${waText}" target="_blank" rel="noopener noreferrer"
+                               class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Enquire on WhatsApp
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById("admin-table-body");
+            const countEl = document.getElementById("admin-inventory-count");
+            if (!tbody || !countEl) return;
+
+            const q = adminFilterQuery.trim().toLowerCase();
+            const filtered = products.filter(p =>
+                !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+            );
+            countEl.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-silverbrand-100/40 transition">
+                    <td class="px-5 py-3.5 font-bold text-navy-900">${p.name}</td>
+                    <td class="px-5 py-3.5 text-xs text-slate-600">${p.category}</td>
+                    <td class="px-5 py-3.5">
+                        <div class="font-mono text-xs text-navy-900">${p.sku}</div>
+                        <div class="text-[11px] text-silverbrand-500 truncate max-w-[180px]">${p.specs || "-"}</div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                        <div class="font-bold text-navy-900">₹${Number(p.price).toLocaleString("en-IN")}</div>
+                        <div class="text-[11px] text-silverbrand-500">${p.unit}</div>
+                    </td>
+                    <td class="px-5 py-3.5">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${getStatusBadgeClass(p.status)}">${p.status}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                        <button onclick="openProductModal('${p.id}')" class="p-2 rounded-lg text-navy-900 hover:bg-silverbrand-200 transition" title="Edit">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button onclick="deleteProduct('${p.id}')" class="p-2 rounded-lg text-red-600 hover:bg-red-50 transition ml-1" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        // 5. Hash Routing
+        function handleRoute() {
+            const hash = window.location.hash || "#/user";
+            const isAdminRoute = hash.startsWith("#/admin");
+
+            document.querySelectorAll(".portal-view").forEach(v => v.classList.add("hidden"));
+
+            const adminNav = document.getElementById("admin-desktop-nav");
+            const adminMobileBtn = document.getElementById("admin-mobile-menu-btn");
+            const userCta = document.getElementById("user-header-cta");
+            const desktopSearch = document.getElementById("desktop-search-wrapper");
+            const mobileSearch = document.getElementById("mobile-search-wrapper");
+
+            if (isAdminRoute) {
+                userCta.classList.add("hidden");
+                desktopSearch.classList.add("hidden");
+                mobileSearch.classList.add("hidden");
+
+                if (isAdminUnlocked) {
+                    document.getElementById("portal-admin").classList.remove("hidden");
+                    adminNav.classList.remove("hidden");
+                    adminNav.classList.add("lg:flex");
+                    adminMobileBtn.classList.remove("hidden");
+                    adminMobileBtn.classList.add("lg:hidden");
+                } else {
+                    document.getElementById("portal-admin-login").classList.remove("hidden");
+                    adminNav.classList.add("hidden");
+                    adminNav.classList.remove("lg:flex");
+                    adminMobileBtn.classList.add("hidden");
+                }
+            } else {
+                document.getElementById("portal-user").classList.remove("hidden");
+                adminNav.classList.add("hidden");
+                adminNav.classList.remove("lg:flex");
+                adminMobileBtn.classList.add("hidden");
+                document.getElementById("mobile-nav").classList.add("hidden");
+                userCta.classList.remove("hidden");
+                desktopSearch.classList.remove("hidden");
+                desktopSearch.classList.add("md:flex");
+                mobileSearch.classList.remove("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.addEventListener("hashchange", handleRoute);
+
+        // 6. Global Window Handlers
+        window.navigateTo = (hash) => { window.location.hash = hash; };
+        window.setCategory = (cat) => { activeCategory = cat; renderCategoryPills(); renderProductGrid(); };
+        window.handleSearch = (val) => {
+            searchQuery = val;
+            document.getElementById("desktop-search").value = val;
+            document.getElementById("mobile-search").value = val;
+            renderProductGrid();
+        };
+        window.resetFilters = () => {
+            activeCategory = "All";
+            searchQuery = "";
+            document.getElementById("desktop-search").value = "";
+            document.getElementById("mobile-search").value = "";
+            renderCategoryPills();
+            renderProductGrid();
+        };
+        window.handleAdminSearch = (val) => { adminFilterQuery = val; renderAdminTable(); };
+
+        window.toggleMobileMenu = () => {
+            document.getElementById("mobile-nav").classList.toggle("hidden");
+        };
+
+        window.handleAdminLogin = (e) => {
+            e.preventDefault();
+            const pin = document.getElementById("admin-pin-input").value.trim();
+            const errEl = document.getElementById("admin-pin-error");
+            if (pin === ADMIN_PIN) {
+                isAdminUnlocked = true;
+                errEl.classList.add("hidden");
+                document.getElementById("admin-pin-input").value = "";
+                handleRoute();
+                showToast("Admin Portal unlocked.", "success");
+            } else {
+                errEl.classList.remove("hidden");
+            }
+        };
+
+        window.adminLogout = () => {
+            isAdminUnlocked = false;
+            handleRoute();
+            showToast("Admin Portal locked.", "info");
+        };
+
+        window.switchAdminSubTab = (tab) => {
+            document.querySelectorAll(".admin-sub-section").forEach(s => s.classList.add("hidden"));
+            document.getElementById(`admin-sub-${tab}`).classList.remove("hidden");
+
+            document.querySelectorAll(".admin-nav-btn").forEach(btn => {
+                btn.className = btn.dataset.admintab === tab
+                    ? "admin-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-navy-900 text-white shadow-sm"
+                    : "admin-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 hover:bg-silverbrand-100";
+            });
+            document.querySelectorAll(".mobile-admin-btn").forEach(btn => {
+                btn.className = btn.dataset.admintab === tab
+                    ? "mobile-admin-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 bg-navy-900 text-white"
+                    : "mobile-admin-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-700 hover:bg-silverbrand-100";
+            });
+        };
+
+        // Product CRUD Modal
+        window.openProductModal = (id = null) => {
+            const modal = document.getElementById("product-modal");
+            const title = document.getElementById("modal-title");
+            if (id) {
+                const p = products.find(item => item.id === id);
+                if (!p) return;
+                title.textContent = "Edit Product";
+                document.getElementById("prod-id").value = p.id;
+                document.getElementById("prod-name").value = p.name;
+                document.getElementById("prod-category").value = p.category;
+                document.getElementById("prod-sku").value = p.sku;
+                document.getElementById("prod-price").value = p.price;
+                document.getElementById("prod-unit").value = p.unit;
+                document.getElementById("prod-specs").value = p.specs || "";
+                document.getElementById("prod-status").value = p.status;
+            } else {
+                title.textContent = "Add New Product";
+                document.getElementById("product-form").reset();
+                document.getElementById("prod-id").value = "";
+            }
+            modal.classList.remove("hidden");
+        };
+
+        window.closeProductModal = () => {
+            document.getElementById("product-modal").classList.add("hidden");
+        };
+
+        window.handleProductFormSubmit = async (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById("prod-id").value;
+            const product = {
+                id: existingId || "pb-" + Date.now(),
+                name: document.getElementById("prod-name").value.trim(),
+                category: document.getElementById("prod-category").value,
+                sku: document.getElementById("prod-sku").value.trim(),
+                price: parseFloat(document.getElementById("prod-price").value) || 0,
+                unit: document.getElementById("prod-unit").value.trim(),
+                specs: document.getElementById("prod-specs").value.trim(),
+                status: document.getElementById("prod-status").value
+            };
+
+            if (existingId) {
+                const idx = products.findIndex(p => p.id === existingId);
+                if (idx !== -1) products[idx] = product;
+            } else {
+                products.unshift(product);
+            }
+
+            await persistProduct(product);
+            renderAll();
+            closeProductModal();
+            showToast(existingId ? "Product updated!" : "Product added!", "success");
+        };
+
+        window.deleteProduct = async (id) => {
+            products = products.filter(p => p.id !== id);
+            await removeProductFromStore(id);
+            renderAll();
+            showToast("Product removed.", "info");
+        };
+
+        // Backup & Restore
+        window.exportBackupJSON = () => {
+            const dateStr = new Date().toISOString().split("T")[0];
+            const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `primebuild-catalogue-backup-${dateStr}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("JSON backup downloaded!", "success");
+        };
+
+        window.handleRestoreFileSelect = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data)) throw new Error("Invalid format");
+                    pendingRestoreData = data;
+                    document.getElementById("restore-preview-text").textContent = `Ready to restore ${data.length} products from "${file.name}".`;
+                    document.getElementById("restore-preview-box").classList.remove("hidden");
+                } catch (err) {
+                    showToast("Invalid JSON backup file.", "error");
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.executeRestore = async (mode) => {
+            if (!pendingRestoreData) return;
+            if (mode === "replace") {
+                products = [...pendingRestoreData];
+            } else {
+                const map = new Map(products.map(p => [p.id, p]));
+                pendingRestoreData.forEach(p => map.set(p.id || ("pb-" + Date.now() + Math.random()), p));
+                products = Array.from(map.values());
+            }
+            saveLocalFallback(products);
+            if (usingFirestore && db) {
+                for (const item of products) {
+                    await persistProduct(item);
+                }
+            }
+            pendingRestoreData = null;
+            document.getElementById("restore-preview-box").classList.add("hidden");
+            document.getElementById("restore-file-input").value = "";
+            renderAll();
+            showToast(`Restore (${mode}) completed!`, "success");
+        };
+
+        window.openResetConfirmModal = () => document.getElementById("reset-modal").classList.remove("hidden");
+        window.closeResetConfirmModal = () => document.getElementById("reset-modal").classList.add("hidden");
+        window.confirmResetDefaults = async () => {
+            products = [...DEFAULT_PRODUCTS];
+            saveLocalFallback(products);
+            if (usingFirestore && db) {
+                for (const item of products) {
+                    await persistProduct(item);
+                }
+            }
+            renderAll();
+            closeResetConfirmModal();
+            showToast("Catalogue reset to defaults.", "success");
+        };
+
+        // Clipboard Helper (Safe for iFrame)
+        window.copySnippet = (elementId, msg = "Copied to clipboard!") => {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const textarea = document.createElement("textarea");
+            textarea.value = el.textContent.trim();
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast(msg, "success");
+        };
+
+        // Toast Helper
+        let toastTimer = null;
+        function showToast(message, type = "success") {
+            const toast = document.getElementById("toast");
+            const icon = document.getElementById("toast-icon");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = message;
+            icon.className = type === "error"
+                ? "fa-solid fa-circle-xmark text-red-400"
+                : type === "info"
+                    ? "fa-solid fa-circle-info text-sky-400"
+                    : "fa-solid fa-circle-check text-emerald-400";
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+        }
+
+        // Boot App
+        if (!window.location.hash) {
+            window.location.hash = "#/user";
+        }
+        renderAll();
+        handleRoute();
+        initFirebase();
+    </script>
+</body>
+</html>

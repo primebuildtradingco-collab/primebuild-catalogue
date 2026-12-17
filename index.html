@@ -325,7 +325,7 @@
                             <input type="text" id="admin-search" oninput="handleAdminSearch(this.value)" placeholder="Filter inventory..."
                                    class="w-full pl-9 pr-3 py-2 bg-white border border-silverbrand-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-navy-900">
                         </div>
-                        <span id="admin-inventory-count" class="text-xs font-semibold text-silverbrand-500">11 total products</span>
+                        <span id="admin-inventory-count" class="text-xs font-semibold text-silverbrand-500">11 products (11 visible, 0 hidden)</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
@@ -336,6 +336,7 @@
                                     <th class="px-5 py-3.5">SKU / Spec</th>
                                     <th class="px-5 py-3.5">Price (₹)</th>
                                     <th class="px-5 py-3.5">Status</th>
+                                    <th class="px-5 py-3.5 text-center">Visibility</th>
                                     <th class="px-5 py-3.5 text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -632,6 +633,13 @@ firebase deploy --only hosting</pre>
                         <option value="Low Stock">Low Stock</option>
                         <option value="Made to Order">Made to Order</option>
                     </select>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-silverbrand-100 rounded-xl border border-silverbrand-200">
+                    <input type="checkbox" id="prod-visible" checked class="w-4 h-4 accent-navy-900 rounded cursor-pointer">
+                    <label for="prod-visible" class="text-sm font-bold text-navy-900 cursor-pointer flex-1">
+                        Show on User Portal
+                        <span class="block text-[11px] font-normal text-silverbrand-500">Uncheck to keep this product hidden from customers</span>
+                    </label>
                 </div>
                 <div class="pt-2 flex gap-3">
                     <button type="button" onclick="closeProductModal()" class="flex-1 py-2.5 bg-silverbrand-100 hover:bg-silverbrand-200 text-navy-900 font-bold rounded-xl text-sm transition">
@@ -956,9 +964,10 @@ firebase deploy --only hosting</pre>
             renderCategoryPills();
             renderProductGrid();
             renderAdminTable();
+            const visibleCount = products.filter(p => p.visible !== false).length;
             const heroCount = document.getElementById("hero-total-products");
             const backupCount = document.getElementById("backup-export-count");
-            if (heroCount) heroCount.textContent = products.length;
+            if (heroCount) heroCount.textContent = visibleCount;
             if (backupCount) backupCount.textContent = products.length;
         }
 
@@ -989,6 +998,7 @@ firebase deploy --only hosting</pre>
 
             const q = searchQuery.trim().toLowerCase();
             const filtered = products.filter(p => {
+                if (p.visible === false) return false;
                 const matchesCat = activeCategory === "All" || p.category === activeCategory;
                 const matchesSearch = !q ||
                     p.name.toLowerCase().includes(q) ||
@@ -1051,22 +1061,41 @@ firebase deploy --only hosting</pre>
             const filtered = products.filter(p =>
                 !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
             );
-            countEl.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+            const totalVisible = products.filter(p => p.visible !== false).length;
+            const totalHidden = products.length - totalVisible;
+            countEl.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"} (${totalVisible} visible, ${totalHidden} hidden)`;
 
-            tbody.innerHTML = filtered.map(p => `
-                <tr class="hover:bg-silverbrand-100/40 transition">
-                    <td class="px-5 py-3.5 font-bold text-navy-900">${p.name}</td>
+            tbody.innerHTML = filtered.map(p => {
+                const isVisible = p.visible !== false;
+                return `
+                <tr class="transition ${isVisible ? 'hover:bg-silverbrand-100/40' : 'bg-slate-50/90 opacity-75 hover:opacity-100'}">
+                    <td class="px-5 py-3.5 font-bold ${isVisible ? 'text-navy-900' : 'text-slate-500'}">
+                        ${p.name}
+                        ${!isVisible ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[9px] font-bold uppercase tracking-wider">Hidden</span>' : ''}
+                    </td>
                     <td class="px-5 py-3.5 text-xs text-slate-600">${p.category}</td>
                     <td class="px-5 py-3.5">
-                        <div class="font-mono text-xs text-navy-900">${p.sku}</div>
+                        <div class="font-mono text-xs ${isVisible ? 'text-navy-900' : 'text-slate-500'}">${p.sku}</div>
                         <div class="text-[11px] text-silverbrand-500 truncate max-w-[180px]">${p.specs || "-"}</div>
                     </td>
                     <td class="px-5 py-3.5">
-                        <div class="font-bold text-navy-900">₹${Number(p.price).toLocaleString("en-IN")}</div>
+                        <div class="font-bold ${isVisible ? 'text-navy-900' : 'text-slate-500'}">₹${Number(p.price).toLocaleString("en-IN")}</div>
                         <div class="text-[11px] text-silverbrand-500">${p.unit}</div>
                     </td>
                     <td class="px-5 py-3.5">
                         <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${getStatusBadgeClass(p.status)}">${p.status}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-center whitespace-nowrap">
+                        <button onclick="toggleProductVisibility('${p.id}')"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition shadow-sm ${
+                                    isVisible
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                        : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
+                                }"
+                                title="${isVisible ? 'Click to hide from User Portal' : 'Click to show on User Portal'}">
+                            <i class="fa-solid ${isVisible ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                            <span>${isVisible ? 'Shown' : 'Hidden'}</span>
+                        </button>
                     </td>
                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
                         <button onclick="openProductModal('${p.id}')" class="p-2 rounded-lg text-navy-900 hover:bg-silverbrand-200 transition" title="Edit">
@@ -1077,7 +1106,8 @@ firebase deploy --only hosting</pre>
                         </button>
                     </td>
                 </tr>
-            `).join("");
+            `;
+            }).join("");
         }
 
         // 5. Hash Routing
@@ -1202,10 +1232,12 @@ firebase deploy --only hosting</pre>
                 document.getElementById("prod-unit").value = p.unit;
                 document.getElementById("prod-specs").value = p.specs || "";
                 document.getElementById("prod-status").value = p.status;
+                document.getElementById("prod-visible").checked = p.visible !== false;
             } else {
                 title.textContent = "Add New Product";
                 document.getElementById("product-form").reset();
                 document.getElementById("prod-id").value = "";
+                document.getElementById("prod-visible").checked = true;
             }
             modal.classList.remove("hidden");
         };
@@ -1225,7 +1257,8 @@ firebase deploy --only hosting</pre>
                 price: parseFloat(document.getElementById("prod-price").value) || 0,
                 unit: document.getElementById("prod-unit").value.trim(),
                 specs: document.getElementById("prod-specs").value.trim(),
-                status: document.getElementById("prod-status").value
+                status: document.getElementById("prod-status").value,
+                visible: document.getElementById("prod-visible").checked
             };
 
             if (existingId) {
@@ -1239,6 +1272,18 @@ firebase deploy --only hosting</pre>
             renderAll();
             closeProductModal();
             showToast(existingId ? "Product updated!" : "Product added!", "success");
+        };
+
+        window.toggleProductVisibility = async (id) => {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            p.visible = p.visible === false ? true : false;
+            await persistProduct(p);
+            renderAll();
+            showToast(
+                p.visible ? `"${p.name}" is now visible on User Portal` : `"${p.name}" hidden from User Portal`,
+                p.visible ? "success" : "info"
+            );
         };
 
         window.deleteProduct = async (id) => {
@@ -1281,11 +1326,15 @@ firebase deploy --only hosting</pre>
 
         window.executeRestore = async (mode) => {
             if (!pendingRestoreData) return;
+            const normalized = pendingRestoreData.map(p => ({
+                ...p,
+                visible: p.visible !== false
+            }));
             if (mode === "replace") {
-                products = [...pendingRestoreData];
+                products = [...normalized];
             } else {
                 const map = new Map(products.map(p => [p.id, p]));
-                pendingRestoreData.forEach(p => map.set(p.id || ("pb-" + Date.now() + Math.random()), p));
+                normalized.forEach(p => map.set(p.id || ("pb-" + Date.now() + Math.random()), p));
                 products = Array.from(map.values());
             }
             saveLocalFallback(products);
